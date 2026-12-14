@@ -21,7 +21,59 @@ function style(f){const codes=f.properties.codes||[];const c=byCode[codes[0]]?.c
 const geo=L.geoJSON(DATA.geo,{style,onEachFeature:(f,l)=>{const p=f.properties;const codes=p.codes.join(', ');l.bindPopup(`<b>${p.postcode}</b><br>Sector: ${p.sector||'—'}<br>Run: <b>${codes}</b><br>${p.names||''}${p.conflict?'<br><span style="color:#b22"><b>Check: multiple run allocation</b></span>':''}`);l.bindTooltip(p.postcode,{className:'postlabel',sticky:true});polyLayers.push(l);}}).addTo(map);
 const placeGroup=L.layerGroup();DATA.places.forEach(p=>{const m=L.circleMarker([p[1],p[2]],{radius:3.5,color:'#39473d',weight:1,fillColor:'#fff',fillOpacity:1});m.bindTooltip(p[0],{direction:'top',offset:[0,-4]});placeGroup.addLayer(m);});placeGroup.addTo(map);
 function filter(code){selected=code;geo.setStyle(style);document.querySelectorAll('.run').forEach(x=>x.classList.toggle('active',x.dataset.code===code));document.getElementById('status').textContent=code?`${code} selected · ${DATA.geo.features.filter(f=>f.properties.codes.includes(code)).length} mapped postcode areas`:`${Object.keys(DATA.lookup).length} postcodes in lookup`;}
-function lookup(){let raw=document.getElementById('postcode').value;let key=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');let p=DATA.lookup[key];const out=document.getElementById('result');if(!key){out.innerHTML='';return;}if(!p){out.innerHTML='<div class="result"><b>Postcode not found</b><br>Check the full postcode has been entered correctly.</div>';return;}const runs=p.codes.map(c=>byCode[c]).filter(Boolean);out.innerHTML=`<div class="result"><strong>${p.postcode}</strong><br>${p.codes.map((c,i)=>`<b style="color:${runs[i]?.color||'#333'}">${c}</b> — ${runs[i]?.name||''} (${p.weeks})`).join('<br>')}<br><small>${p.sector||''}</small>${p.codes.length>1?'<div class="warning">Multiple-run postcode — confirm the correct run before allocation.</div>':''}${p.check?'<div>'+p.check+'</div>':''}</div>`;filter(p.codes[0]);let found=false;geo.eachLayer(l=>{if(l.feature.properties.postcode.replace(/[^A-Z0-9]/gi,'').toUpperCase()===key){map.fitBounds(l.getBounds().pad(1));l.openPopup();found=true;}});if(!found){out.innerHTML+=`<div class="result">This postcode is in the delivery lookup, but no matching boundary shape is available in the supplied map data. The run allocation above is from the full-postcode schedule.</div>`;}
+function formatSector(key){
+  const m=key.match(/^(IM\\d)(\\d)/);
+  return m ? m[1]+' '+m[2] : '';
+}
+function lookup(){
+  const raw=document.getElementById('postcode').value;
+  const key=raw.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const out=document.getElementById('result');
+  if(!key){out.innerHTML='';return;}
+  const exact=DATA.lookup[key];
+  let p=exact;
+  let sectorMatch=false;
+  if(!p){
+    const sector=formatSector(key);
+    if(sector){
+      const candidates=Object.values(DATA.lookup).filter(x=>x.sector===sector);
+      const codes=[...new Set(candidates.flatMap(x=>x.codes||[]))];
+      if(codes.length){
+        const weeks=[...new Set(codes.map(c=>byCode[c]?.week).filter(Boolean))];
+        p={postcode:key,sector,codes,weeks:weeks.join(', '),names:codes.map(c=>byCode[c]?.code+' – '+byCode[c]?.name).join('; '),check:''};
+        sectorMatch=true;
+      }
+    }
+  }
+  if(!p){
+    out.innerHTML='<div class="result"><b>No delivery allocation found</b><br>This postcode is not in the full-postcode list and its sector has no allocation in the supplied delivery records. Check the postcode and source run sheets.</div>';
+    return;
+  }
+  const runs=p.codes.map(c=>byCode[c]).filter(Boolean);
+  const allocation=p.codes.map((c,i)=>'<b style="color:'+(runs[i]?.color||'#333')+'">'+c+'</b> — '+(runs[i]?.name||'')+' ('+(runs[i]?.week||'')+')').join('<br>');
+  if(sectorMatch){
+    out.innerHTML='<div class="result"><span class="badge" style="display:inline-block;background:#fff0cf;color:#805400;padding:3px 7px;border-radius:12px;font-size:11px;font-weight:bold;margin-bottom:7px">SECTOR-LEVEL MATCH</span><br><strong>'+raw.toUpperCase()+'</strong><br>'+allocation+'<br><small>Sector: '+p.sector+'</small><div class="warning" style="margin-top:7px">No exact full-postcode entry was found. This is the allocation recorded for the sector, not confirmation of this individual postcode.</div></div>';
+  } else {
+    out.innerHTML='<div class="result"><span class="badge" style="display:inline-block;background:#e2f2e7;color:#205c37;padding:3px 7px;border-radius:12px;font-size:11px;font-weight:bold;margin-bottom:7px">EXACT FULL-POSTCODE MATCH</span><br><strong>'+p.postcode+'</strong><br>'+allocation+'<br><small>'+p.sector+'</small>'+(p.codes.length>1?'<div class="warning">Multiple-run postcode — confirm the correct run before allocation.</div>':'')+(p.check?'<div>'+p.check+'</div>':'')+'</div>';
+  }
+  filter(p.codes.length===1?p.codes[0]:null);
+  let found=false;
+  geo.eachLayer(l=>{
+    const featureKey=(l.feature.properties.postcode||'').replace(/[^A-Z0-9]/gi,'').toUpperCase();
+    if(featureKey===key){map.fitBounds(l.getBounds().pad(1));l.openPopup();found=true;}
+  });
+  if(!found){
+    const sectorFeatures=[];
+    geo.eachLayer(l=>{if(l.feature.properties.sector===p.sector)sectorFeatures.push(l);});
+    if(sectorFeatures.length){
+      const group=L.featureGroup(sectorFeatures);
+      map.fitBounds(group.getBounds().pad(.2));
+    } else {
+      const castletown=DATA.places.find(x=>x[0]==='Castletown');
+      if(sectorMatch && p.sector==='IM9 1' && castletown) map.setView([castletown[1],castletown[2]],14);
+    }
+    out.innerHTML+='<div class="result">No exact postcode boundary is available in the supplied map layer. The map has zoomed to the available sector area where possible.</div>';
+  }
 }
 document.getElementById('find').onclick=lookup;document.getElementById('postcode').addEventListener('keydown',e=>{if(e.key==='Enter')lookup();});
 const runs=document.getElementById('runs');let lastWeek='';DATA.runs.forEach(r=>{if(r.week!==lastWeek){const h=document.createElement('div');h.style.cssText='font-size:11px;font-weight:bold;color:#66736a;margin:8px 2px 1px';h.textContent=r.week;runs.appendChild(h);lastWeek=r.week;}const b=document.createElement('div');b.className='run';b.dataset.code=r.code;b.innerHTML=`<span class="swatch" style="background:${r.color}"></span><span><b>${r.code} · ${r.name}</b><small>${r.areas}</small></span><span class="week">${r.day}</span>`;b.onclick=()=>{filter(r.code);let bounds=[];geo.eachLayer(l=>{if(l.feature.properties.codes.includes(r.code))bounds.push(l.getBounds());});if(bounds.length){const group=L.featureGroup(bounds.map(x=>L.rectangle(x)));map.fitBounds(group.getBounds().pad(.15));}else{const place=DATA.places.find(x=>r.areas.toLowerCase().includes(x[0].toLowerCase()));if(place)map.setView([place[1],place[2]],11);}};runs.appendChild(b);});
