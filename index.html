@@ -106,13 +106,17 @@ async function searchAddress(){
     const data=await response.json();
     if(req!==addressRequest)return;
     addressResults=(data.features||[]).filter(f=>{
-      const p=f.properties||{};
-      return !p.countrycode||String(p.countrycode).toLowerCase()==='im'||String(p.country||'').toLowerCase().includes('isle of man');
+      const c=f.geometry&&f.geometry.coordinates;
+      if(!c||c.length<2)return false;
+      const lon=Number(c[0]),lat=Number(c[1]);
+      // The Isle of Man is commonly coded as GB by global geocoders.
+      // Keep results inside the island bounds instead of rejecting them by country code.
+      return lon>=-4.9&&lon<=-4.25&&lat>=53.98&&lat<=54.48;
     });
     suggestionBox.innerHTML='';
     if(!addressResults.length){
       hideAddressSuggestions();
-      addressStatus.textContent='No matching Isle of Man result found in OpenStreetMap. Try a street, town or place name.';
+      addressStatus.textContent='No address-level match found in the OpenStreetMap index. Try the street and town, or use the delivery postcode lookup to locate the postcode area.';
       return;
     }
     addressResults.forEach((feature,i)=>{
