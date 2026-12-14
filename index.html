@@ -22,7 +22,7 @@ const geo=L.geoJSON(DATA.geo,{style,onEachFeature:(f,l)=>{const p=f.properties;c
 const placeGroup=L.layerGroup();DATA.places.forEach(p=>{const m=L.circleMarker([p[1],p[2]],{radius:3.5,color:'#39473d',weight:1,fillColor:'#fff',fillOpacity:1});m.bindTooltip(p[0],{direction:'top',offset:[0,-4]});placeGroup.addLayer(m);});placeGroup.addTo(map);
 function filter(code){selected=code;geo.setStyle(style);document.querySelectorAll('.run').forEach(x=>x.classList.toggle('active',x.dataset.code===code));document.getElementById('status').textContent=code?`${code} selected · ${DATA.geo.features.filter(f=>f.properties.codes.includes(code)).length} mapped postcode areas`:`${Object.keys(DATA.lookup).length} postcodes in lookup`;}
 function formatSector(key){
-  const m=key.match(/^(IM\\d)(\\d)/);
+  const m=key.match(/^(IM\d)(\d)/);
   return m ? m[1]+' '+m[2] : '';
 }
 function lookup(){
