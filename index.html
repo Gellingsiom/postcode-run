@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gellings | Community Nursing Delivery Map</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-:root{--ink:#1d2b22;--green:#1d6b45;--muted:#6a756d;--line:#dce2dd;--paper:#fff;--bg:#e9eeea}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,Helvetica,sans-serif;display:flex;height:100vh;overflow:hidden}.side{width:360px;flex:none;background:#fff;border-right:1px solid var(--line);padding:16px;overflow:auto}.brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}.mark{width:38px;height:38px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}.brand h1{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted);margin:3px 0 14px}.hint{font-size:12px;color:var(--muted);line-height:1.45}.search{display:flex;gap:6px}.search input{min-width:0;flex:1;padding:10px;border:1px solid #c8d0ca;border-radius:7px;font:inherit;text-transform:uppercase}.btn{border:1px solid #c8d0ca;background:#f5f7f5;border-radius:7px;padding:8px 10px;font:inherit;cursor:pointer;color:var(--ink)}.btn.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.btn:hover{filter:brightness(.97)}h2{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:19px 0 8px;border-top:1px solid #edf0ed;padding-top:13px}.runlist{display:flex;flex-direction:column;gap:5px}.run{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:8px;border:1px solid #e2e7e3;border-radius:7px;padding:8px;cursor:pointer;background:#fff}.run:hover,.run.active{background:#f1f6f2;border-color:#9ab7a4}.swatch{width:12px;height:28px;border-radius:4px}.run b{font-size:13px}.run small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.run .week{font-size:10px;color:#69746c;white-space:nowrap}.result{border:1px solid #dce5de;background:#f5f8f5;border-radius:8px;padding:10px;margin-top:9px;line-height:1.45}.result strong{font-size:16px}.result .warning{color:#9b3d22;font-weight:700}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.main{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px;gap:10px}.topbar{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.topbar strong{font-size:14px}.topbar span{font-size:12px;color:var(--muted)}#map{flex:1;min-height:300px;border:1px solid #cbd4cd;border-radius:9px;overflow:hidden;background:#e7efe9}.leaflet-container{font:12px Arial,Helvetica,sans-serif}.leaflet-popup-content{line-height:1.5}.key{font-size:11px;line-height:1.4}.key i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}.foot{font-size:11px;color:#68736b;text-align:center}.leaflet-tooltip.postlabel{background:#fff;border:1px solid #adb8af;box-shadow:0 1px 3px #0002;border-radius:3px;font-size:10px;padding:2px 4px}.leaflet-tooltip.postlabel:before{display:none}.notice{background:#fff8e8;border:1px solid #ead9a8;color:#715c28;padding:8px 10px;border-radius:7px;font-size:11px;line-height:1.4;margin-top:10px}
+:root{--ink:#1d2b22;--green:#1d6b45;--muted:#6a756d;--line:#dce2dd;--paper:#fff;--bg:#e9eeea}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,Helvetica,sans-serif;display:flex;height:100vh;overflow:hidden}.side{width:360px;flex:none;background:#fff;border-right:1px solid var(--line);padding:16px;overflow:auto}.brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}.mark{width:38px;height:38px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}.brand h1{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted);margin:3px 0 14px}.hint{font-size:12px;color:var(--muted);line-height:1.45}.search{display:flex;gap:6px}.search input{min-width:0;flex:1;padding:10px;border:1px solid #c8d0ca;border-radius:7px;font:inherit;text-transform:uppercase}.btn{border:1px solid #c8d0ca;background:#f5f7f5;border-radius:7px;padding:8px 10px;font:inherit;cursor:pointer;color:var(--ink)}.btn.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}.btn:hover{filter:brightness(.97)}h2{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:19px 0 8px;border-top:1px solid #edf0ed;padding-top:13px}.runlist{display:flex;flex-direction:column;gap:5px}.run{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:8px;border:1px solid #e2e7e3;border-radius:7px;padding:8px;cursor:pointer;background:#fff}.run:hover,.run.active{background:#f1f6f2;border-color:#9ab7a4}.swatch{width:12px;height:28px;border-radius:4px}.run b{font-size:13px}.run small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.run .week{font-size:10px;color:#69746c;white-space:nowrap}.result{border:1px solid #dce5de;background:#f5f8f5;border-radius:8px;padding:10px;margin-top:9px;line-height:1.45}.result strong{font-size:16px}.result .warning{color:#9b3d22;font-weight:700}.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.main{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px;gap:10px}.topbar{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.topbar strong{font-size:14px}.topbar span{font-size:12px;color:var(--muted)}#map{flex:1;min-height:300px;border:1px solid #cbd4cd;border-radius:9px;overflow:hidden;background:#e7efe9}.leaflet-container{font:12px Arial,Helvetica,sans-serif}.leaflet-popup-content{line-height:1.5}.key{font-size:11px;line-height:1.4}.key i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}.foot{font-size:11px;color:#68736b;text-align:center}.leaflet-tooltip.postlabel{background:#fff;border:1px solid #adb8af;box-shadow:0 1px 3px #0002;border-radius:3px;font-size:10px;padding:2px 4px}.leaflet-tooltip.postlabel:before{display:none}.suggestions{position:relative;z-index:1000}.suggestions-list{position:absolute;left:0;right:0;top:2px;background:#fff;border:1px solid #c8d0ca;border-radius:7px;box-shadow:0 5px 16px #0002;max-height:230px;overflow:auto;display:none}.suggestion{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf0ed;background:#fff;padding:9px 10px;font:12px Arial;cursor:pointer;color:var(--ink)}.suggestion:hover{background:#f0f5f1}.suggestion small{display:block;color:var(--muted);margin-top:3px}.search-note{font-size:10px;color:var(--muted);line-height:1.35;margin-top:5px}.notice{background:#fff8e8;border:1px solid #ead9a8;color:#715c28;padding:8px 10px;border-radius:7px;font-size:11px;line-height:1.4;margin-top:10px}
 @media(max-width:800px){body{flex-direction:column;height:100vh}.side{width:100%;max-height:48vh;border-right:0;border-bottom:1px solid var(--line)}.main{padding:8px}.topbar{padding:8px}#map{min-height:48vh}}
 @media print{body{height:auto;overflow:visible;background:#fff}.side{display:none}.main{padding:0}.topbar{border:0;border-radius:0}#map{height:175mm;min-height:175mm;border:0;border-radius:0}.foot{padding:4mm}.leaflet-control{display:none!important}}
 </style></head><body>
 <aside class="side"><div class="brand"><div class="mark">G</div><div><h1>Gellings Community Nursing</h1><div class="sub">Incontinence pad delivery runs · Isle of Man</div></div></div>
 <div class="hint">Search a patient's <b>full postcode</b> to find their delivery run. Select a run below to highlight its available postcode areas on the map.</div>
-<h2>Postcode lookup</h2><div class="search"><input id="postcode" placeholder="e.g. IM2 4LJ" autocomplete="off"><button class="btn primary" id="find">Find</button></div><div id="result"></div>
+<h2>Address / place search</h2><div class="search"><input id="mapsearch" placeholder="Search an address, postcode or place" autocomplete="off"><button class="btn primary" id="mapsearchbtn">Search</button></div><div class="suggestions"><div id="suggestions" class="suggestions-list"></div></div><div class="search-note">Searches OpenStreetMap address and place data. Select a result to zoom to it.</div><div id="mapsearchstatus" class="search-note"></div><h2>Delivery postcode lookup</h2><div class="search"><input id="postcode" placeholder="e.g. IM2 4LJ" autocomplete="off"><button class="btn primary" id="find">Find</button></div><div id="result"></div>
 <div class="toolbar"><button class="btn" id="all">Show all runs</button><button class="btn" id="reset">Reset map</button><button class="btn" id="print">Print map</button></div>
 <h2>Delivery runs</h2><div id="runs" class="runlist"></div>
 <div class="notice"><b>Important:</b> Use the full postcode for allocation. Some postcodes and postcode sectors appear in more than one run. Coloured postcode shapes are shown only where the supplied boundary file contains an exact match; unshaped postcodes remain searchable in the lookup.</div>
@@ -75,6 +75,76 @@ function lookup(){
     out.innerHTML+='<div class="result">No exact postcode boundary is available in the supplied map layer. The map has zoomed to the available sector area where possible.</div>';
   }
 }
+
+let addressMarker=null,addressResults=[],addressTimer=null,addressRequest=0;
+const addressInput=document.getElementById('mapsearch');
+const suggestionBox=document.getElementById('suggestions');
+const addressStatus=document.getElementById('mapsearchstatus');
+function hideAddressSuggestions(){suggestionBox.style.display='none';suggestionBox.innerHTML='';}
+function chooseAddress(feature){
+  const c=feature.geometry.coordinates, p=feature.properties||{};
+  const label=[p.name,p.street,p.housenumber].filter(Boolean).join(' ');
+  const place=[p.postcode,p.city||p.town||p.village,p.county,p.country].filter(Boolean).join(', ');
+  addressInput.value=[label,place].filter(Boolean).join(', ')||p.name||'Selected location';
+  hideAddressSuggestions();
+  const lat=c[1],lon=c[0];
+  map.setView([lat,lon],17);
+  if(addressMarker)map.removeLayer(addressMarker);
+  addressMarker=L.marker([lat,lon]).addTo(map).bindPopup('<b>'+escapeHtml(addressInput.value)+'</b><br><small>Map search result · OpenStreetMap</small>').openPopup();
+  addressStatus.textContent='Location found. This search result does not determine the Gellings delivery run.';
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+async function searchAddress(){
+  const q=addressInput.value.trim();
+  if(q.length<3){hideAddressSuggestions();addressStatus.textContent='Enter at least 3 characters.';return;}
+  const req=++addressRequest;
+  addressStatus.textContent='Searching addresses and places…';
+  try{
+    const url='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lat=54.19&lon=-4.53&limit=8&lang=en';
+    const response=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!response.ok)throw new Error('Search service unavailable');
+    const data=await response.json();
+    if(req!==addressRequest)return;
+    addressResults=(data.features||[]).filter(f=>{
+      const p=f.properties||{};
+      return !p.countrycode||String(p.countrycode).toLowerCase()==='im'||String(p.country||'').toLowerCase().includes('isle of man');
+    });
+    suggestionBox.innerHTML='';
+    if(!addressResults.length){
+      hideAddressSuggestions();
+      addressStatus.textContent='No matching Isle of Man result found in OpenStreetMap. Try a street, town or place name.';
+      return;
+    }
+    addressResults.forEach((feature,i)=>{
+      const p=feature.properties||{};
+      const main=[p.name,p.housenumber&&p.street? p.housenumber+' '+p.street:p.street].filter(Boolean).join(', ')||p.street||'Address result';
+      const detail=[p.postcode,p.city||p.town||p.village,p.county].filter(Boolean).join(', ');
+      const b=document.createElement('button');b.type='button';b.className='suggestion';
+      b.innerHTML='<b>'+escapeHtml(main)+'</b>'+(detail?'<small>'+escapeHtml(detail)+'</small>':'');
+      b.onclick=()=>chooseAddress(feature);
+      suggestionBox.appendChild(b);
+    });
+    suggestionBox.style.display='block';
+    addressStatus.textContent=addressResults.length+' matching location'+(addressResults.length===1?'':'s')+' found. Select one to zoom in.';
+  }catch(err){
+    if(req!==addressRequest)return;
+    hideAddressSuggestions();
+    addressStatus.textContent='Address search is temporarily unavailable. You can still use the delivery postcode lookup.';
+  }
+}
+addressInput.addEventListener('input',()=>{
+  clearTimeout(addressTimer);
+  const q=addressInput.value.trim();
+  if(q.length<3){hideAddressSuggestions();addressStatus.textContent='';return;}
+  addressTimer=setTimeout(searchAddress,450);
+});
+addressInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();if(addressResults.length)chooseAddress(addressResults[0]);else searchAddress();}
+  if(e.key==='Escape')hideAddressSuggestions();
+});
+document.getElementById('mapsearchbtn').onclick=searchAddress;
+document.addEventListener('click',e=>{if(!e.target.closest('.suggestions')&&e.target!==addressInput)hideAddressSuggestions();});
+
 document.getElementById('find').onclick=lookup;document.getElementById('postcode').addEventListener('keydown',e=>{if(e.key==='Enter')lookup();});
 const runs=document.getElementById('runs');let lastWeek='';DATA.runs.forEach(r=>{if(r.week!==lastWeek){const h=document.createElement('div');h.style.cssText='font-size:11px;font-weight:bold;color:#66736a;margin:8px 2px 1px';h.textContent=r.week;runs.appendChild(h);lastWeek=r.week;}const b=document.createElement('div');b.className='run';b.dataset.code=r.code;b.innerHTML=`<span class="swatch" style="background:${r.color}"></span><span><b>${r.code} · ${r.name}</b><small>${r.areas}</small></span><span class="week">${r.day}</span>`;b.onclick=()=>{filter(r.code);let bounds=[];geo.eachLayer(l=>{if(l.feature.properties.codes.includes(r.code))bounds.push(l.getBounds());});if(bounds.length){const group=L.featureGroup(bounds.map(x=>L.rectangle(x)));map.fitBounds(group.getBounds().pad(.15));}else{const place=DATA.places.find(x=>r.areas.toLowerCase().includes(x[0].toLowerCase()));if(place)map.setView([place[1],place[2]],11);}};runs.appendChild(b);});
 document.getElementById('all').onclick=()=>{filter(null);document.getElementById('result').innerHTML='';document.getElementById('postcode').value='';};document.getElementById('reset').onclick=()=>{filter(null);map.setView([54.19,-4.53],10);};document.getElementById('print').onclick=()=>window.print();document.getElementById('status').textContent=`${Object.keys(DATA.lookup).length} postcodes in lookup · ${DATA.geo.features.length} postcode boundaries available`;
