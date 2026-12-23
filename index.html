@@ -157,4 +157,59 @@ document.addEventListener('click',e=>{if(!e.target.closest('.suggestions')&&e.ta
 document.getElementById('find').onclick=lookup;document.getElementById('postcode').addEventListener('keydown',e=>{if(e.key==='Enter')lookup();});
 const runs=document.getElementById('runs');let lastWeek='';DATA.runs.forEach(r=>{if(r.week!==lastWeek){const h=document.createElement('div');h.style.cssText='font-size:11px;font-weight:bold;color:#66736a;margin:8px 2px 1px';h.textContent=r.week;runs.appendChild(h);lastWeek=r.week;}const b=document.createElement('div');b.className='run';b.dataset.code=r.code;b.innerHTML=`<span class="swatch" style="background:${r.color}"></span><span><b>${r.code} · ${r.name}</b><small>${r.areas}</small></span><span class="week">${r.day}</span>`;b.onclick=()=>{filter(r.code);let bounds=[];geo.eachLayer(l=>{if(l.feature.properties.codes.includes(r.code))bounds.push(l.getBounds());});if(r.code==='S1B'){map.fitBounds(s1bBoundary.getBounds().pad(.12));}else if(bounds.length){const group=L.featureGroup(bounds.map(x=>L.rectangle(x)));map.fitBounds(group.getBounds().pad(.15));}else{const place=DATA.places.find(x=>r.areas.toLowerCase().includes(x[0].toLowerCase()));if(place)map.setView([place[1],place[2]],11);}};runs.appendChild(b);});
 document.getElementById('all').onclick=()=>{filter(null);document.getElementById('result').innerHTML='';document.getElementById('postcode').value='';};document.getElementById('reset').onclick=()=>{filter(null);map.setView([54.19,-4.53],10);};document.getElementById('print').onclick=()=>window.print();document.getElementById('status').textContent=`${Object.keys(DATA.lookup).length} postcodes in lookup · ${DATA.geo.features.length} postcode boundaries available`;
-</script></body></html>
+</script>
+<!-- SNOW START: Christmas snow, shows 1 Dec to 6 Jan only. To remove, delete down to SNOW END -->
+<script>
+(function () {
+  function start() {
+    var d = new Date(), m = d.getMonth();
+    if (!(m === 11 || (m === 0 && d.getDate() <= 6))) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('xmas-snow')) return;
+    var st = document.createElement('style');
+    st.textContent = '#xmas-snow{position:fixed!important;top:0;left:0;width:100%!important;height:100%!important;margin:0;padding:0;border:0;background:none;pointer-events:none!important;z-index:2147483647}@media print{#xmas-snow{display:none!important}}';
+    document.head.appendChild(st);
+    var c = document.createElement('canvas'), x = c.getContext('2d'), W, H, R;
+    c.id = 'xmas-snow';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    function size() {
+      R = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * R; c.height = H * R;
+    }
+    size();
+    window.addEventListener('resize', size);
+    var s = document.createElement('canvas'), g = s.getContext('2d');
+    s.width = s.height = 64;
+    g.translate(32, 32);
+    g.lineCap = 'round'; g.lineWidth = 4; g.strokeStyle = '#fff';
+    g.shadowColor = 'rgba(34,53,85,.85)'; g.shadowBlur = 5;
+    g.beginPath();
+    for (var a = 0; a < 6; a++) {
+      g.moveTo(0, 0); g.lineTo(0, -24);
+      g.moveTo(-7, -21); g.lineTo(0, -14); g.lineTo(7, -21);
+      g.rotate(Math.PI / 3);
+    }
+    g.stroke();
+    var f = [], n = W < 700 ? 25 : 60, last = 0;
+    for (var i = 0; i < n; i++) f.push({ x: Math.random() * W, y: Math.random() * H, s: 12 + Math.random() * 16, v: 25 + Math.random() * 50, p: Math.random() * 6.28 });
+    function draw(t) {
+      var k = Math.min((t - last) / 1000, 0.05); last = t;
+      x.setTransform(R, 0, 0, R, 0, 0);
+      x.clearRect(0, 0, W, H);
+      f.forEach(function (o) {
+        o.y += o.v * k; o.p += 0.6 * k; o.x += Math.sin(o.p) * 20 * k;
+        if (o.y > H + 30) { o.y = -30; o.x = Math.random() * W; }
+        x.drawImage(s, o.x, o.y, o.s, o.s);
+      });
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+  if (document.body) start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+<!-- SNOW END -->
+</body></html>
